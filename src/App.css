@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+}
+
+/* Custom charity styles */
+.charity-gradient {
+  background: linear-gradient(135deg, rgb(34 139 34) 0%, rgb(0 100 0) 100%);
+}
+
+.charity-gradient-light {
+  background: linear-gradient(135deg, rgb(230 255 230) 0%, white 100%);
+}
+
+.charity-shadow {
+  box-shadow: 0 4px 20px rgba(34, 139, 34, 0.15);
+}
+
+/* Smooth transitions for interactive elements */
+.transition-charity {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom button hover effects */
+.btn-charity-primary {
+  background-color: rgb(34 139 34);
+  color: white;
+  box-shadow: 0 2px 10px rgba(34, 139, 34, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-charity-primary:hover {
+  background-color: rgb(0 100 0);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(34, 139, 34, 0.3);
+}
+
+/* Card hover effects */
+.card-charity {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-charity:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading animation */
+.loading-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+/* Success animation */
+.success-bounce {
+  animation: bounce 1s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0,0,0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -10px, 0);
+  }
+  70% {
+    transform: translate3d(0, -5px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Toast customization */
+.toast-custom {
+  border-radius: 0.5rem;
+  font-family: inherit;
+}
