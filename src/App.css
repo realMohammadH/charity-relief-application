@@ -4,17 +4,15 @@
 
 @layer base {
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   }
 }
 
 @layer components {
-  /* Container utilities */
   .container-responsive {
     @apply container mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Text utilities */
   .text-responsive {
     @apply text-sm sm:text-base lg:text-lg;
   }
@@ -23,7 +21,6 @@
     @apply text-2xl sm:text-3xl lg:text-4xl xl:text-5xl;
   }
 
-  /* Button styles */
   .btn-charity-primary {
     @apply bg-charity-green-600 hover:bg-charity-green-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200;
   }
@@ -32,7 +29,6 @@
     @apply border-2 border-charity-green-600 text-charity-green-600 hover:bg-charity-green-50 hover:text-charity-green-700 font-semibold py-3 px-6 rounded-lg transition-all duration-200;
   }
 
-  /* Card styles */
   .card-charity {
     @apply bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200;
   }
@@ -41,20 +37,19 @@
     @apply card-charity hover:shadow-lg hover:-translate-y-1 cursor-pointer;
   }
 
-  /* Form styles */
   .form-input {
     @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-charity-green-500 focus:border-charity-green-500 transition-all duration-200;
   }
 
   .form-textarea {
-    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-charity-green-500 focus:border-charity-green-500 transition-all duration-200 min-h-[120px] resize-vertical;
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-charity-green-500 focus:border-charity-green-500 transition-all duration-200 resize-y;
+    min-height: 120px;
   }
 
   .form-label {
     @apply block text-sm font-semibold text-gray-700 mb-2;
   }
 
-  /* Alert styles */
   .alert-success {
     @apply border border-green-200 bg-green-50 text-green-800 p-4 rounded-lg;
   }
@@ -73,16 +68,14 @@
 }
 
 @layer utilities {
-  /* Custom gradient backgrounds */
   .bg-charity-gradient {
-    background: linear-gradient(135deg, theme('colors.charity-green.500') 0%, theme('colors.charity-green.600') 100%);
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   }
 
   .bg-charity-gradient-light {
-    background: linear-gradient(135deg, theme('colors.charity-green.50') 0%, white 100%);
+    background: linear-gradient(135deg, #f0fdf4 0%, white 100%);
   }
 
-  /* Custom shadow utilities */
   .shadow-charity {
     box-shadow: 0 4px 20px rgba(34, 197, 94, 0.15);
   }
@@ -91,7 +84,6 @@
     box-shadow: 0 8px 30px rgba(34, 197, 94, 0.2);
   }
 
-  /* Animation utilities */
   .animate-fade-in {
     animation: fadeIn 0.5s ease-in-out;
   }
@@ -105,18 +97,19 @@
   }
 }
 
-/* Print styles */
-@media print {
-  .no-print {
-    display: none !important;
-  }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounceGentle {
+  0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+  40%, 43% { transform: translate3d(0, -10px, 0); }
+  70% { transform: translate3d(0, -5px, 0); }
+  90% { transform: translate3d(0, -2px, 0); }
 }
