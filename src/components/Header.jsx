@@ -7,23 +7,23 @@ const Header = ({ showAdminButton = false, onAdminClick, isAdminView = false, on
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
   return (
-    <header className="bg-white shadow-sm border-b border-green-100 sticky top-0 z-50 backdrop-blur-sm bg-white/95">
-      <div className="container-responsive py-3 sm:py-4">
+    <header className="bg-white shadow-sm border-b border-charity-green-100 sticky top-0 z-50 backdrop-blur-sm bg-white/95">
+      <div className="container-responsive py-4">
         <div className="flex items-center justify-between">
           {/* Logo and Title */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="flex items-center space-x-4">
             <div className="flex-shrink-0">
               <img 
                 src={logo} 
                 alt="Hand of Giving Logo" 
-                className="h-10 w-10 sm:h-12 sm:w-12 object-contain"
+                className="h-12 w-12 object-contain"
               />
             </div>
             <div className="min-w-0 flex-1">
-              <h1 className="text-lg sm:text-xl font-bold text-charity-green-700 truncate">
+              <h1 className="text-xl font-bold text-charity-green-700 truncate">
                 Hand of Giving
               </h1>
-              <p className="text-xs sm:text-sm text-gray-600 hidden sm:block truncate">
+              <p className="text-sm text-gray-600 hidden sm:block truncate">
                 {isAdminView ? 'Admin Dashboard' : 'Relief Program Application'}
               </p>
             </div>
@@ -35,7 +35,7 @@ const Header = ({ showAdminButton = false, onAdminClick, isAdminView = false, on
               <Button 
                 onClick={onBackClick}
                 variant="outline"
-                className="border-charity-green-600 text-charity-green-600 hover:bg-charity-green-50 hover:border-charity-green-700 transition-all duration-200"
+                className="btn-charity-secondary"
               >
                 Back to Form
               </Button>
@@ -45,12 +45,12 @@ const Header = ({ showAdminButton = false, onAdminClick, isAdminView = false, on
                   <Button 
                     onClick={onAdminClick}
                     variant="outline"
-                    className="border-charity-green-600 text-charity-green-600 hover:bg-charity-green-50 hover:border-charity-green-700 transition-all duration-200"
+                    className="btn-charity-secondary"
                   >
                     Admin Dashboard
                   </Button>
                 )}
-                <div className="flex items-center space-x-2 text-sm text-gray-600 bg-gray-50 px-3 py-2 rounded-full">
+                <div className="flex items-center space-x-2 text-sm text-gray-600 bg-gray-50 px-4 py-2 rounded-full">
                   <Heart className="h-4 w-4 text-red-500 animate-pulse" />
                   <span className="font-medium">Making a difference together</span>
                 </div>
@@ -76,7 +76,7 @@ const Header = ({ showAdminButton = false, onAdminClick, isAdminView = false, on
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-green-100 animate-slide-up">
+          <div className="md:hidden mt-4 pt-4 border-t border-charity-green-100 animate-slide-up">
             <div className="space-y-3">
               {isAdminView ? (
                 <Button 
@@ -85,7 +85,7 @@ const Header = ({ showAdminButton = false, onAdminClick, isAdminView = false, on
                     setMobileMenuOpen(false)
                   }}
                   variant="outline"
-                  className="w-full border-charity-green-600 text-charity-green-600 hover:bg-charity-green-50 hover:border-charity-green-700 transition-all duration-200"
+                  className="w-full btn-charity-secondary"
                 >
                   Back to Form
                 </Button>
@@ -98,12 +98,12 @@ const Header = ({ showAdminButton = false, onAdminClick, isAdminView = false, on
                         setMobileMenuOpen(false)
                       }}
                       variant="outline"
-                      className="w-full border-charity-green-600 text-charity-green-600 hover:bg-charity-green-50 hover:border-charity-green-700 transition-all duration-200"
+                      className="w-full btn-charity-secondary"
                     >
                       Admin Dashboard
                     </Button>
                   )}
-                  <div className="flex items-center justify-center space-x-2 text-sm text-gray-600 bg-gray-50 px-3 py-3 rounded-lg">
+                  <div className="flex items-center justify-center space-x-2 text-sm text-gray-600 bg-gray-50 px-4 py-3 rounded-lg">
                     <Heart className="h-4 w-4 text-red-500 animate-pulse" />
                     <span className="font-medium">Making a difference together</span>
                   </div>

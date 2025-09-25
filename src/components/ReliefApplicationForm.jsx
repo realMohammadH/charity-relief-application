@@ -23,7 +23,7 @@ const ReliefApplicationForm = () => {
 
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState(null) // 'success', 'error', 'capacity_reached', 'already_submitted'
+  const [submitStatus, setSubmitStatus] = useState(null)
   const fileInputRef = useRef(null)
 
   const handleInputChange = (field, value) => {
@@ -32,7 +32,6 @@ const ReliefApplicationForm = () => {
       [field]: value
     }))
     
-    // Clear field error when user starts typing
     if (errors[field]) {
       setErrors(prev => ({
         ...prev,
@@ -45,7 +44,6 @@ const ReliefApplicationForm = () => {
     const files = Array.from(event.target.files)
     const newDocuments = [...formData.documents, ...files]
     
-    // Limit to 5 files maximum
     if (newDocuments.length > 5) {
       toast.error('Maximum 5 files allowed')
       return
@@ -56,7 +54,6 @@ const ReliefApplicationForm = () => {
       documents: newDocuments
     }))
 
-    // Clear document errors
     if (errors.documents) {
       setErrors(prev => ({
         ...prev,
@@ -86,7 +83,6 @@ const ReliefApplicationForm = () => {
     setSubmitStatus(null)
 
     try {
-      // Sanitize and validate form data
       const cleanedData = sanitizeFormData(formData)
       const validation = validateForm({ ...cleanedData, documents: formData.documents })
 
@@ -98,10 +94,8 @@ const ReliefApplicationForm = () => {
         return
       }
 
-      // Get user's IP address
       const ipAddress = await getClientIP()
 
-      // Prepare application data (in real app, you'd upload files to storage first)
       const applicationData = {
         first_name: cleanedData.firstName,
         middle_name: cleanedData.middleName,
@@ -113,17 +107,14 @@ const ReliefApplicationForm = () => {
           name: file.name,
           size: file.size,
           type: file.type
-          // In production, you'd upload files and store URLs here
         }))
       }
 
-      // Submit application
       const result = await applicationService.submitApplication(applicationData, ipAddress)
 
       if (result.success) {
         setSubmitStatus('success')
         toast.success(result.message)
-        // Reset form
         setFormData({
           firstName: '',
           middleName: '',
@@ -157,9 +148,9 @@ const ReliefApplicationForm = () => {
   const renderStatusAlert = () => {
     if (submitStatus === 'success') {
       return (
-        <Alert className="mb-6 sm:mb-8 alert-success animate-bounce-gentle">
-          <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5" />
-          <AlertDescription className="text-sm sm:text-base">
+        <Alert className="mb-8 alert-success animate-bounce-gentle">
+          <CheckCircle className="h-5 w-5" />
+          <AlertDescription>
             <strong>Success!</strong> Your application has been submitted successfully! We will review your application and contact you soon.
           </AlertDescription>
         </Alert>
@@ -168,9 +159,9 @@ const ReliefApplicationForm = () => {
 
     if (submitStatus === 'capacity_reached') {
       return (
-        <Alert className="mb-6 sm:mb-8 alert-warning">
-          <AlertCircle className="h-4 w-4 sm:h-5 sm:w-5" />
-          <AlertDescription className="text-sm sm:text-base">
+        <Alert className="mb-8 alert-warning">
+          <AlertCircle className="h-5 w-5" />
+          <AlertDescription>
             <strong>Program Capacity Reached</strong><br />
             We sincerely appreciate your interest in our relief program. Unfortunately, we have reached our current capacity for applications. 
             Please stay connected with us through our social media channels for updates on future opportunities. 
@@ -182,9 +173,9 @@ const ReliefApplicationForm = () => {
 
     if (submitStatus === 'already_submitted') {
       return (
-        <Alert className="mb-6 sm:mb-8 alert-info">
-          <AlertCircle className="h-4 w-4 sm:h-5 sm:w-5" />
-          <AlertDescription className="text-sm sm:text-base">
+        <Alert className="mb-8 alert-info">
+          <AlertCircle className="h-5 w-5" />
+          <AlertDescription>
             <strong>Application Already Submitted</strong><br />
             Our records show that an application has already been submitted from this device. 
             If you believe this is an error, please contact our support team.
@@ -195,9 +186,9 @@ const ReliefApplicationForm = () => {
 
     if (submitStatus === 'error') {
       return (
-        <Alert className="mb-6 sm:mb-8 alert-error">
-          <AlertCircle className="h-4 w-4 sm:h-5 sm:w-5" />
-          <AlertDescription className="text-sm sm:text-base">
+        <Alert className="mb-8 alert-error">
+          <AlertCircle className="h-5 w-5" />
+          <AlertDescription>
             There was an error submitting your application. Please check your information and try again.
           </AlertDescription>
         </Alert>
@@ -210,31 +201,31 @@ const ReliefApplicationForm = () => {
   return (
     <div className="w-full max-w-4xl mx-auto">
       <Card className="card-charity shadow-charity">
-        <CardHeader className="text-center pb-6 sm:pb-8">
-          <CardTitle className="text-2xl sm:text-3xl font-bold text-charity-green-700 mb-2">
+        <CardHeader className="text-center pb-8">
+          <CardTitle className="text-3xl font-bold text-charity-green-700 mb-2">
             Relief Program Application
           </CardTitle>
-          <CardDescription className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto">
+          <CardDescription className="text-gray-600 max-w-2xl mx-auto">
             Please fill out all required fields to apply for our charity relief program. 
             All information will be kept confidential and secure.
           </CardDescription>
         </CardHeader>
         
-        <CardContent className="px-4 sm:px-6 lg:px-8">
+        <CardContent className="px-8">
           {renderStatusAlert()}
           
-          <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
+          <form onSubmit={handleSubmit} className="space-y-8">
             {/* Personal Information Section */}
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-6">
               <div className="flex items-center space-x-2 pb-2 border-b border-gray-200">
                 <User className="h-5 w-5 text-charity-green-600" />
-                <h3 className="text-lg sm:text-xl font-semibold text-gray-800">Personal Information</h3>
+                <h3 className="text-xl font-semibold text-gray-800">Personal Information</h3>
               </div>
 
               {/* Name Fields */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="firstName" className="form-label text-sm sm:text-base">
+                  <Label htmlFor="firstName" className="form-label">
                     First Name <span className="text-red-500">*</span>
                   </Label>
                   <Input
@@ -242,17 +233,17 @@ const ReliefApplicationForm = () => {
                     type="text"
                     value={formData.firstName}
                     onChange={(e) => handleInputChange('firstName', e.target.value)}
-                    className={`form-input ${errors.firstName ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                    className={`form-input ${errors.firstName ? 'border-red-500 focus:ring-red-500' : ''}`}
                     placeholder="Enter first name"
                     disabled={isSubmitting}
                   />
                   {errors.firstName && (
-                    <p className="text-xs sm:text-sm text-red-600 mt-1">{errors.firstName[0]}</p>
+                    <p className="text-sm text-red-600 mt-1">{errors.firstName[0]}</p>
                   )}
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="middleName" className="form-label text-sm sm:text-base">
+                  <Label htmlFor="middleName" className="form-label">
                     Middle Name
                   </Label>
                   <Input
@@ -260,17 +251,17 @@ const ReliefApplicationForm = () => {
                     type="text"
                     value={formData.middleName}
                     onChange={(e) => handleInputChange('middleName', e.target.value)}
-                    className={`form-input ${errors.middleName ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                    className={`form-input ${errors.middleName ? 'border-red-500 focus:ring-red-500' : ''}`}
                     placeholder="Enter middle name"
                     disabled={isSubmitting}
                   />
                   {errors.middleName && (
-                    <p className="text-xs sm:text-sm text-red-600 mt-1">{errors.middleName[0]}</p>
+                    <p className="text-sm text-red-600 mt-1">{errors.middleName[0]}</p>
                   )}
                 </div>
 
                 <div className="space-y-2 sm:col-span-2 lg:col-span-1">
-                  <Label htmlFor="lastName" className="form-label text-sm sm:text-base">
+                  <Label htmlFor="lastName" className="form-label">
                     Last Name <span className="text-red-500">*</span>
                   </Label>
                   <Input
@@ -278,19 +269,19 @@ const ReliefApplicationForm = () => {
                     type="text"
                     value={formData.lastName}
                     onChange={(e) => handleInputChange('lastName', e.target.value)}
-                    className={`form-input ${errors.lastName ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                    className={`form-input ${errors.lastName ? 'border-red-500 focus:ring-red-500' : ''}`}
                     placeholder="Enter last name"
                     disabled={isSubmitting}
                   />
                   {errors.lastName && (
-                    <p className="text-xs sm:text-sm text-red-600 mt-1">{errors.lastName[0]}</p>
+                    <p className="text-sm text-red-600 mt-1">{errors.lastName[0]}</p>
                   )}
                 </div>
               </div>
 
               {/* ID Number */}
               <div className="space-y-2">
-                <Label htmlFor="idNumber" className="form-label text-sm sm:text-base flex items-center space-x-2">
+                <Label htmlFor="idNumber" className="form-label flex items-center space-x-2">
                   <IdCard className="h-4 w-4 text-charity-green-600" />
                   <span>ID Number <span className="text-red-500">*</span></span>
                 </Label>
@@ -299,26 +290,26 @@ const ReliefApplicationForm = () => {
                   type="text"
                   value={formData.idNumber}
                   onChange={(e) => handleInputChange('idNumber', e.target.value)}
-                  className={`form-input ${errors.idNumber ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                  className={`form-input ${errors.idNumber ? 'border-red-500 focus:ring-red-500' : ''}`}
                   placeholder="Enter your government-issued ID number"
                   disabled={isSubmitting}
                 />
                 {errors.idNumber && (
-                  <p className="text-xs sm:text-sm text-red-600 mt-1">{errors.idNumber[0]}</p>
+                  <p className="text-sm text-red-600 mt-1">{errors.idNumber[0]}</p>
                 )}
               </div>
             </div>
 
             {/* Location Information Section */}
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-6">
               <div className="flex items-center space-x-2 pb-2 border-b border-gray-200">
                 <MapPin className="h-5 w-5 text-charity-green-600" />
-                <h3 className="text-lg sm:text-xl font-semibold text-gray-800">Location Information</h3>
+                <h3 className="text-xl font-semibold text-gray-800">Location Information</h3>
               </div>
 
               {/* Displaced Place */}
               <div className="space-y-2">
-                <Label htmlFor="displacedPlace" className="form-label text-sm sm:text-base">
+                <Label htmlFor="displacedPlace" className="form-label">
                   Displaced From <span className="text-red-500">*</span>
                 </Label>
                 <Input
@@ -326,31 +317,31 @@ const ReliefApplicationForm = () => {
                   type="text"
                   value={formData.displacedPlace}
                   onChange={(e) => handleInputChange('displacedPlace', e.target.value)}
-                  className={`form-input ${errors.displacedPlace ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                  className={`form-input ${errors.displacedPlace ? 'border-red-500 focus:ring-red-500' : ''}`}
                   placeholder="Enter the place you were displaced from"
                   disabled={isSubmitting}
                 />
                 {errors.displacedPlace && (
-                  <p className="text-xs sm:text-sm text-red-600 mt-1">{errors.displacedPlace[0]}</p>
+                  <p className="text-sm text-red-600 mt-1">{errors.displacedPlace[0]}</p>
                 )}
               </div>
 
               {/* Situation */}
               <div className="space-y-2">
-                <Label htmlFor="situation" className="form-label text-sm sm:text-base">
+                <Label htmlFor="situation" className="form-label">
                   Current Situation <span className="text-red-500">*</span>
                 </Label>
                 <Textarea
                   id="situation"
                   value={formData.situation}
                   onChange={(e) => handleInputChange('situation', e.target.value)}
-                  className={`form-textarea min-h-[120px] ${errors.situation ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                  className={`form-textarea ${errors.situation ? 'border-red-500 focus:ring-red-500' : ''}`}
                   placeholder="Please describe your current situation and why you need assistance. Be as detailed as possible to help us understand your needs."
                   disabled={isSubmitting}
                 />
                 <div className="flex justify-between items-center mt-1">
                   {errors.situation && (
-                    <p className="text-xs sm:text-sm text-red-600">{errors.situation[0]}</p>
+                    <p className="text-sm text-red-600">{errors.situation[0]}</p>
                   )}
                   <p className="text-xs text-gray-500 ml-auto">
                     {formData.situation.length}/1000 characters
@@ -360,23 +351,23 @@ const ReliefApplicationForm = () => {
             </div>
 
             {/* Documents Section */}
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-6">
               <div className="flex items-center space-x-2 pb-2 border-b border-gray-200">
                 <FileUp className="h-5 w-5 text-charity-green-600" />
-                <h3 className="text-lg sm:text-xl font-semibold text-gray-800">Supporting Documents</h3>
+                <h3 className="text-xl font-semibold text-gray-800">Supporting Documents</h3>
               </div>
 
               <div className="space-y-2">
-                <Label className="form-label text-sm sm:text-base">
+                <Label className="form-label">
                   Upload Documents <span className="text-red-500">*</span>
                 </Label>
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 sm:p-8 text-center hover:border-charity-green-400 transition-colors duration-200">
-                  <Upload className="mx-auto h-12 w-12 sm:h-16 sm:w-16 text-gray-400 mb-4" />
-                  <div className="space-y-2 sm:space-y-3">
-                    <p className="text-sm sm:text-base text-gray-600 font-medium">
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-charity-green-400 transition-colors duration-200">
+                  <Upload className="mx-auto h-16 w-16 text-gray-400 mb-4" />
+                  <div className="space-y-3">
+                    <p className="text-gray-600 font-medium">
                       Click to upload or drag and drop
                     </p>
-                    <p className="text-xs sm:text-sm text-gray-500">
+                    <p className="text-sm text-gray-500">
                       PDF, PNG, JPG up to 5MB each (maximum 5 files)
                     </p>
                     <Button
@@ -384,7 +375,7 @@ const ReliefApplicationForm = () => {
                       variant="outline"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isSubmitting}
-                      className="mt-3 sm:mt-4"
+                      className="mt-4"
                     >
                       Choose Files
                     </Button>
@@ -401,15 +392,15 @@ const ReliefApplicationForm = () => {
                 
                 {/* Display uploaded files */}
                 {formData.documents.length > 0 && (
-                  <div className="space-y-2 sm:space-y-3 mt-4">
+                  <div className="space-y-3 mt-4">
                     <p className="text-sm font-medium text-gray-700">Uploaded Files:</p>
                     {formData.documents.map((file, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 sm:p-4 bg-gray-50 rounded-lg border">
+                      <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border">
                         <div className="flex items-center space-x-3 min-w-0 flex-1">
-                          <FileText className="h-4 w-4 sm:h-5 sm:w-5 text-gray-500 flex-shrink-0" />
+                          <FileText className="h-5 w-5 text-gray-500 flex-shrink-0" />
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm sm:text-base text-gray-700 truncate">{file.name}</p>
-                            <p className="text-xs sm:text-sm text-gray-500">{formatFileSize(file.size)}</p>
+                            <p className="text-gray-700 truncate">{file.name}</p>
+                            <p className="text-sm text-gray-500">{formatFileSize(file.size)}</p>
                           </div>
                         </div>
                         <Button
@@ -428,16 +419,16 @@ const ReliefApplicationForm = () => {
                 )}
                 
                 {errors.documents && (
-                  <p className="text-xs sm:text-sm text-red-600 mt-2">{errors.documents[0]}</p>
+                  <p className="text-sm text-red-600 mt-2">{errors.documents[0]}</p>
                 )}
               </div>
             </div>
 
             {/* Submit Button */}
-            <div className="pt-6 sm:pt-8">
+            <div className="pt-8">
               <Button
                 type="submit"
-                className="w-full btn-charity-primary h-12 sm:h-14 text-base sm:text-lg font-semibold"
+                className="w-full btn-charity-primary h-14 text-lg font-semibold"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -449,7 +440,7 @@ const ReliefApplicationForm = () => {
                   'Submit Application'
                 )}
               </Button>
-              <p className="text-xs sm:text-sm text-gray-500 text-center mt-3">
+              <p className="text-sm text-gray-500 text-center mt-3">
                 By submitting this form, you agree to our terms and conditions and privacy policy.
               </p>
             </div>
